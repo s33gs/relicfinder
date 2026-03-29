@@ -1026,6 +1026,64 @@ function playCoin() {
   } catch(e) {}
 }
 
+function playBoom() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    // Low thud — filtered noise burst
+    const bufLen = Math.floor(audioCtx.sampleRate * 0.6);
+    const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1);
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buf;
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(280, now); lp.frequency.exponentialRampToValueAtTime(40, now+0.5);
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(1.2, now); ng.gain.exponentialRampToValueAtTime(0.001, now+0.55);
+    noise.connect(lp); lp.connect(ng); ng.connect(audioCtx.destination);
+    noise.start(now);
+    // Sub-bass thud
+    const sub = audioCtx.createOscillator();
+    sub.type = 'sine'; sub.frequency.setValueAtTime(90, now); sub.frequency.exponentialRampToValueAtTime(28, now+0.35);
+    const sg = audioCtx.createGain();
+    sg.gain.setValueAtTime(0.9, now); sg.gain.exponentialRampToValueAtTime(0.001, now+0.38);
+    sub.connect(sg); sg.connect(audioCtx.destination);
+    sub.start(now); sub.stop(now+0.4);
+  } catch(e) {}
+}
+
+function playLayerClear() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    // Triumphant ascending arpeggio
+    const melody = [523, 659, 784, 1047, 1319];
+    melody.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const t = now + i * 0.1;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.6);
+    });
+    // Shimmer on top
+    [2093, 2637].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      const t = now + 0.38 + i * 0.08;
+      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.65);
+    });
+  } catch(e) {}
+}
+
 // ============================================================
 //  LAYER GENERATION
 // ============================================================
@@ -1144,9 +1202,11 @@ function digCell(ci, event) {
   if (cell.dur <= 0) {
     cell.dug = true;
     if (cell.mine) {
+      cell.mineHit = true;
       const loss = Math.min(MINE_PENALTY[S.layer], S.coins);
       S.coins -= loss;
       updateCoins();
+      playBoom();
       spawnParticles(event.clientX, event.clientY, "#DC2626");
       spawnParticles(event.clientX, event.clientY, "#FF8800");
       toast(`💣 Mine! Lost 🪙 ${loss.toLocaleString()} coins.`);
@@ -1156,6 +1216,8 @@ function digCell(ci, event) {
     }
     const allDug = S.grid.every(c=>c.dug);
     if (allDug) {
+      const mineSurvived = !S.grid.find(c=>c.mine && c.dug && c.mineHit);
+      if (mineSurvived) playLayerClear();
       if (S.layer === STRATA.length - 1) {
         S.done = true;
         toast("✦ All strata fully excavated! Remarkable work.");
