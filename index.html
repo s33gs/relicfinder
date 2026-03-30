@@ -71,7 +71,7 @@ header::after {
 }
 
 .game-title {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: clamp(1.3rem, 4vw, 2rem);
   color: var(--gold2);
   text-shadow: 0 0 30px rgba(192,146,39,0.5), 2px 2px 0 rgba(0,0,0,0.8);
@@ -268,7 +268,7 @@ header::after {
 .descend-wrap.show { display: flex; }
 
 .btn-descend {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: 0.9rem;
   letter-spacing: 2px;
   color: var(--text);
@@ -428,7 +428,7 @@ header::after {
   background: linear-gradient(90deg, transparent, rgba(192,146,39,0.3), transparent);
 }
 .view-ht {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: clamp(1.1rem, 3.5vw, 1.5rem);
   color: var(--gold2);
   text-shadow: 0 0 20px rgba(192,146,39,0.35);
@@ -627,7 +627,7 @@ header::after {
 .modal-x:hover { background: rgba(0,0,0,0.1); }
 
 .modal-label {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: 0.65rem; letter-spacing: 4px;
   color: var(--textm); text-transform: uppercase; margin-bottom: 14px;
 }
@@ -644,7 +644,7 @@ header::after {
 }
 
 .modal-nm {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: clamp(1rem, 3vw, 1.25rem);
   color: var(--text); margin-bottom: 4px; line-height: 1.3;
 }
@@ -677,7 +677,7 @@ header::after {
   width: 100%; padding: 12px;
   background: linear-gradient(135deg, #C9A227, #E8B830);
   border: 2px solid var(--border); border-radius: 9px;
-  cursor: pointer; font-family: 'Cinzel Decorative', serif;
+  cursor: pointer; font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: 0.8rem; letter-spacing: 2px; color: var(--text);
   transition: all 0.2s;
   box-shadow: 0 4px 14px rgba(192,146,39,0.3);
@@ -736,7 +736,7 @@ header::after {
 }
 .complete-banner.show { display: block; animation: fadeUp 0.5s ease; }
 .complete-banner-t {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: Papyrus, 'Cinzel Decorative', serif;
   font-size: 1.4rem; color: var(--gold2);
   text-shadow: 0 0 20px rgba(192,146,39,0.5);
   margin-bottom: 8px;
@@ -808,6 +808,7 @@ header::after {
   <div class="complete-banner" id="completeBanner">
     <div class="complete-banner-t">✦ Expedition Complete ✦</div>
     <div class="complete-banner-s">You have excavated all seven strata and uncovered the secrets of the ages.<br>Visit the Market to sell your collection and the Shop to see what you have unlocked.</div>
+    <button class="btn-descend" onclick="restartExcavation()" style="margin-top:1.2rem">Begin New Excavation</button>
   </div>
 </div>
 
@@ -892,44 +893,50 @@ const STRATA = [
 
 const ARTIFACTS = [
   // Layer 0 — Modern / Victorian
-  { id:"vic_penny",   layer:0, name:"Victorian Penny",         era:"1882 CE",       rarity:"common",    val:18,   icon:"🪙", desc:"A worn copper penny bearing the young profile of Queen Victoria, dated 1882. Countless hands have touched it." },
-  { id:"apo_bottle",  layer:0, name:"Apothecary Bottle",       era:"1920s CE",      rarity:"common",    val:24,   icon:"🫙", desc:"A small embossed glass bottle from a pharmacist's dispensary. The faint smell of laudanum still lingers." },
-  { id:"ww1_button",  layer:0, name:"WWI Uniform Button",      era:"1914–1918 CE",  rarity:"common",    val:38,   icon:"⚙️", desc:"A brass button stamped with a regimental eagle, lost in the mud during the Great War." },
-  { id:"clay_pipe",   layer:0, name:"Clay Tobacco Pipe",       era:"1860s CE",      rarity:"common",    val:30,   icon:"🫧", desc:"A white kaolin clay pipe with a snapped stem — a working man's daily companion in the Victorian age." },
-  { id:"vic_brooch",  layer:0, name:"Victorian Mourning Brooch",era:"1875 CE",      rarity:"uncommon",  val:110,  icon:"💍", desc:"A jet-black brooch set in silver filigree, holding a lock of hair behind bevelled glass. A keepsake of grief." },
+  { id:"penny_black",   layer:0, name:"The Penny Black",                era:"1840 CE",       rarity:"common",    val:18,   icon:"🪙", desc:"The world's first adhesive postage stamp, bearing the profile of Queen Victoria in black ink. Released in May 1840, it ignited the global postal revolution." },
+  { id:"heroin_bottle",  layer:0, name:"Bayer Heroin Bottle",           era:"1890s CE",      rarity:"common",    val:24,   icon:"🫙", desc:"An original glass bottle from Bayer's pharmaceutical line, once sold over the counter as a cough suppressant. A chilling artifact of Victorian medicine." },
+  { id:"brodie_helm",   layer:0, name:"Brodie Helmet",                  era:"1915 CE",       rarity:"common",    val:38,   icon:"⚙️", desc:"The iconic flat-brimmed steel helmet issued to British troops in WWI. Designed by John Brodie, it became the symbol of the Western Front." },
+  { id:"brunel_ticket",  layer:0, name:"Brunel's Railway Ticket",       era:"1840s CE",      rarity:"common",    val:30,   icon:"🫧", desc:"A passage ticket for Isambard Kingdom Brunel's Great Western Railway, designed with broad-gauge tracks for unmatched smoothness. A rare relic of Victorian ambition." },
+  { id:"faberge_egg",   layer:0, name:"Imperial Fabergé Egg",           era:"1885 CE",       rarity:"uncommon",  val:110,  icon:"💍", desc:"A jeweled egg crafted by Carl Fabergé for the Russian Imperial family. Gold, enamel, and gemstones conceal a miniature surprise within — opulence incarnate." },
+
   // Layer 1 — Medieval
-  { id:"med_nail",    layer:1, name:"Medieval Iron Nail",       era:"~1100 CE",      rarity:"common",    val:48,   icon:"📌", desc:"A hand-forged square-shank nail from a 12th-century timber-framed building. The marks of the hammer are still visible." },
-  { id:"pilgrim_bdg", layer:1, name:"Pilgrim's Badge",          era:"~1350 CE",      rarity:"uncommon",  val:155,  icon:"🔱", desc:"A lead-alloy badge depicting Saint James of Compostela. Worn on the hat of a medieval pilgrim returning from the Way." },
-  { id:"viking_comb", layer:1, name:"Viking Antler Comb",       era:"~950 CE",       rarity:"uncommon",  val:190,  icon:"🦴", desc:"A finely toothed double-sided comb carved from reindeer antler. Norse craftsmanship at its most intimate." },
-  { id:"norm_arrow",  layer:1, name:"Norman Arrowhead",         era:"~1100 CE",      rarity:"rare",      val:340,  icon:"⚔️", desc:"A socketed bodkin-point arrowhead of Norman make, perfectly preserved. Perhaps it flew at Hastings." },
-  { id:"med_seal",    layer:1, name:"Personal Seal Matrix",     era:"~1250 CE",      rarity:"rare",      val:520,  icon:"🗿", desc:"A copper-alloy seal matrix engraved with a heraldic lion. The mark of a minor lord, long forgotten." },
-  // Layer 2 — Roman (early)
-  { id:"rom_sesterce",layer:2, name:"Roman Sestertius",         era:"~200 CE",       rarity:"common",    val:90,   icon:"🪙", desc:"A large brass coin bearing the profile of Emperor Septimius Severus. Finely struck, little worn." },
-  { id:"terra_sig",   layer:2, name:"Terra Sigillata Sherd",    era:"~150 CE",       rarity:"common",    val:75,   icon:"🏺", desc:"A fragment of red-gloss Roman tableware. The potter's stamp is visible on the inner surface." },
-  { id:"rom_fibula",  layer:2, name:"Roman Fibula",             era:"~100 CE",       rarity:"uncommon",  val:265,  icon:"🔱", desc:"A bronze bow-shaped brooch used to fasten a Roman cloak. Enamelled in blue and red — an officer's piece." },
-  { id:"rom_glass",   layer:2, name:"Roman Glass Unguentarium", era:"~180 CE",       rarity:"rare",      val:560,  icon:"🫙", desc:"An iridescent pale-green glass perfume vial, intact after nineteen centuries. Extraordinary fragility, extraordinary survival." },
-  { id:"rom_strigil", layer:2, name:"Roman Strigil",            era:"~120 CE",       rarity:"rare",      val:415,  icon:"⚙️", desc:"A curved bronze body-scraper used at the public baths. Oil and perfume residue survives in the groove." },
+  { id:"pilgrim_badge", layer:1, name:"Canterbury Pilgrim's Badge",     era:"~1300 CE",      rarity:"common",    val:48,   icon:"📌", desc:"A lead-alloy badge depicting St. Thomas Becket, worn on the hat of a medieval pilgrim returning from Canterbury Cathedral. Thousands were produced, few survive." },
+  { id:"lewis_rook",    layer:1, name:"Lewis Chessman (Berserker)",     era:"~1175 CE",      rarity:"uncommon",  val:155,  icon:"🔱", desc:"A walrus ivory warder from the Lewis Chessmen, found on the Isle of Lewis in 1831. The wide-eyed berserker bites his shield in Norse battle fury." },
+  { id:"sutton_clasp",  layer:1, name:"Sutton Hoo Shoulder Clasp",     era:"~625 CE",       rarity:"uncommon",  val:190,  icon:"🦴", desc:"A pair of gold and garnet cloisonné shoulder clasps from the Sutton Hoo ship burial. Intricate interlocking boar motifs in thousands of cut garnets." },
+  { id:"bayeux_frag",   layer:1, name:"Bayeux Tapestry Scene",         era:"~1070 CE",      rarity:"rare",      val:340,  icon:"⚔️", desc:"An embroidered linen panel depicting the Norman cavalry charge at the Battle of Hastings. Nearly a thousand years old, its colours remain vivid." },
+  { id:"sutton_helmet", layer:1, name:"Sutton Hoo Helmet",             era:"~625 CE",       rarity:"rare",      val:520,  icon:"🗿", desc:"An iron and bronze Anglo-Saxon ceremonial helmet with a fierce face-mask. Reconstructed from fragments, it is the icon of early medieval England." },
+
+  // Layer 2 — Roman (Early)
+  { id:"eid_mar",       layer:2, name:"EID MAR Denarius",              era:"42 BCE",        rarity:"common",    val:90,   icon:"🪙", desc:"A silver denarius struck by Brutus to commemorate the assassination of Julius Caesar. Two daggers flank a liberty cap — the most famous Roman coin." },
+  { id:"vindolanda",    layer:2, name:"Vindolanda Birthday Tablet",    era:"~100 CE",       rarity:"common",    val:75,   icon:"🏺", desc:"A thin wooden tablet bearing Claudia Severa's handwritten invitation to a birthday party at Hadrian's Wall — the oldest known Latin writing by a woman." },
+  { id:"ribchester",    layer:2, name:"Ribchester Cavalry Helmet",     era:"~1st–2nd c. CE",rarity:"uncommon",  val:265,  icon:"🔱", desc:"An ornate bronze Roman cavalry parade helmet found in Lancashire. The embossed face-visor depicts a youthful, idealised warrior." },
+  { id:"portland_vase", layer:2, name:"Portland Vase",                 era:"~25 CE",        rarity:"rare",      val:560,  icon:"🫙", desc:"A dark blue and white cameo glass masterpiece of Roman luxury. Found in a sarcophagus near Rome, it was shattered by a visitor in 1845 and meticulously restored." },
+  { id:"crosby_helm",   layer:2, name:"Crosby Garrett Helmet",         era:"~2nd–3rd c. CE",rarity:"rare",      val:415,  icon:"⚙️", desc:"A Roman cavalry sports helmet of copper alloy, crowned with a griffin crest. Found by a metal detectorist in Cumbria, it sold for £2.3 million at Christie's." },
+
   // Layer 3 — Classical / Late Roman
-  { id:"rom_lamp",    layer:3, name:"Roman Oil Lamp",           era:"~50 CE",        rarity:"uncommon",  val:330,  icon:"🏮", desc:"A mould-made terracotta lamp decorated with a gladiatorial scene. Traces of olive oil remain in the reservoir." },
-  { id:"rom_mirror",  layer:3, name:"Roman Bronze Mirror",      era:"~80 CE",        rarity:"rare",      val:670,  icon:"💎", desc:"A polished disc mirror with an ornate handle depicting Venus rising from the sea. Still faintly reflective." },
-  { id:"rom_cameo",   layer:3, name:"Roman Cameo Signet Ring",  era:"~100 CE",       rarity:"epic",      val:1900, icon:"💍", desc:"A gold ring set with an onyx cameo of Emperor Augustus in profile. This was the mark of a Roman senator." },
-  { id:"phalera",     layer:3, name:"Legionary's Phalerae",     era:"~50 CE",        rarity:"legendary", val:4500, icon:"🔱", desc:"A silver disc medallion awarded to a Roman soldier for exceptional battlefield bravery. It bears his name in Latin." },
+  { id:"lycurgus_cup",  layer:3, name:"Lycurgus Cup",                  era:"~4th c. CE",    rarity:"uncommon",  val:330,  icon:"🏮", desc:"A Roman cage cup of dichroic glass that glows red when backlit and green when front-lit. It depicts King Lycurgus ensnared by vines — ancient nanotechnology." },
+  { id:"mildenhall",    layer:3, name:"Great Dish of Mildenhall",      era:"~4th c. CE",    rarity:"rare",      val:670,  icon:"💎", desc:"A massive silver platter from the Mildenhall Treasure depicting Bacchus, sea nymphs, and tritons in extraordinary relief. Found by a Suffolk farmer in 1942." },
+  { id:"gemma_augustea",layer:3, name:"Gemma Augustea",                era:"~9 CE",         rarity:"epic",      val:1900, icon:"💍", desc:"A large two-layered onyx cameo depicting Emperor Augustus enthroned among gods. One of the finest examples of Augustan propaganda and Roman gem-cutting." },
+  { id:"prima_porta",   layer:3, name:"Augustus of Prima Porta",       era:"~1st c. CE",    rarity:"legendary", val:4500, icon:"🔱", desc:"A marble statue of Emperor Augustus in military dress, its breastplate carved with scenes of cosmic order. Found in his wife Livia's villa. The defining image of Rome." },
+
   // Layer 4 — Ancient Egypt
-  { id:"faience",     layer:4, name:"Faience Amulet Beads",     era:"~1400 BCE",     rarity:"uncommon",  val:400,  icon:"📿", desc:"Brilliant turquoise-glazed faience beads shaped as djed pillars — symbols of stability and eternal life." },
-  { id:"ushabti",     layer:4, name:"Ushabti Figurine",         era:"~1250 BCE",     rarity:"rare",      val:800,  icon:"🗿", desc:"A blue-glazed faience servant figurine placed in tombs to perform labour on behalf of the deceased in the afterlife." },
-  { id:"scarab",      layer:4, name:"Egyptian Heart Scarab",    era:"~1350 BCE",     rarity:"epic",      val:2600, icon:"🪬", desc:"A carved green schist scarab inscribed with Chapter 30 of the Book of the Dead, placed over the mummy's heart." },
-  { id:"canopic",     layer:4, name:"Canopic Jar Lid",          era:"~1300 BCE",     rarity:"epic",      val:3300, icon:"⚱️", desc:"The alabaster lid of a canopic jar, carved as a baboon's head — Hapy, guardian of the lungs." },
-  { id:"gold_mask",   layer:4, name:"Gilded Death Mask Shard",  era:"~1200 BCE",     rarity:"legendary", val:9000, icon:"👑", desc:"A fragment of hammered gold leaf from a royal funerary mask. The lapis-lazuli inlay is wholly intact. Breathtaking." },
+  { id:"rosetta_stone", layer:4, name:"Rosetta Stone",                 era:"196 BCE",       rarity:"uncommon",  val:400,  icon:"📿", desc:"A granodiorite slab inscribed with a decree in three scripts — hieroglyphic, Demotic, and Greek. Discovered in 1799, it unlocked the lost language of the pharaohs." },
+  { id:"book_of_dead",  layer:4, name:"Hunefer's Book of the Dead",    era:"~1275 BCE",     rarity:"rare",      val:800,  icon:"🗿", desc:"A painted papyrus scroll showing the scribe Hunefer before Osiris in the Weighing of the Heart ceremony. Anubis guards the scales; Ammit waits to devour the unworthy." },
+  { id:"nefertiti_bust",layer:4, name:"Bust of Nefertiti",             era:"~1345 BCE",     rarity:"epic",      val:2600, icon:"🪬", desc:"A painted limestone bust of Queen Nefertiti by the sculptor Thutmose. Found in his workshop at Amarna in 1912, it has been called the most beautiful face of antiquity." },
+  { id:"tut_canopic",   layer:4, name:"Canopic Jars of Tutankhamun",   era:"~1323 BCE",     rarity:"epic",      val:3300, icon:"⚱️", desc:"Four alabaster canopic stoppers carved in the likeness of the boy king himself. Each guarded one of the pharaoh's preserved organs for the afterlife." },
+  { id:"tut_mask",      layer:4, name:"Death Mask of Tutankhamun",     era:"~1323 BCE",     rarity:"legendary", val:9000, icon:"👑", desc:"An 11-kilogram solid gold funerary mask inlaid with lapis lazuli and glass. Discovered by Howard Carter in 1922, it is the most famous artifact in the world." },
+
   // Layer 5 — Bronze Age
-  { id:"brnz_axe",    layer:5, name:"Bronze Age Axehead",       era:"~1500 BCE",     rarity:"rare",      val:1000, icon:"⚔️", desc:"A cast flanged axehead of the Arreton Down type, patinated deep green. The edge remains surprisingly sharp." },
-  { id:"amber_neck",  layer:5, name:"Amber Bead Necklace",      era:"~1800 BCE",     rarity:"epic",      val:3800, icon:"📿", desc:"Baltic amber beads traded across three thousand miles of Europe, found on an elite burial mound." },
-  { id:"minoan_seal", layer:5, name:"Minoan Seal Stone",        era:"~1600 BCE",     rarity:"legendary", val:9500, icon:"💎", desc:"A lentoid agate seal carved with an acrobat leaping over a charging bull. The finest Cretan craftsmanship." },
-  { id:"myc_cup",     layer:5, name:"Mycenaean Gold Cup Shard", era:"~1400 BCE",     rarity:"legendary", val:12000,icon:"🏆", desc:"A fragment of repoussé gold cup in the Vapheio style. This shard alone could fill a museum case." },
+  { id:"nebra_disc",    layer:5, name:"Nebra Sky Disc",                era:"~1600 BCE",     rarity:"rare",      val:1000, icon:"⚔️", desc:"A bronze disc inlaid with gold depicting the sun, moon, and Pleiades — the world's oldest known astronomical clock. Recovered from looters in Germany." },
+  { id:"mold_cape",     layer:5, name:"Mold Gold Cape",                era:"~1900 BCE",     rarity:"epic",      val:3800, icon:"📿", desc:"A sheet-gold ceremonial cape found in a burial mound in Flintshire, Wales. Its repoussé decoration mimics textile folds — a masterwork of Bronze Age goldsmithing." },
+  { id:"bull_fresco",   layer:5, name:"Bull-Leaping Fresco",           era:"~1450 BCE",     rarity:"legendary", val:9500, icon:"💎", desc:"A painted plaster panel from the Palace of Knossos showing an acrobat vaulting over a charging bull. The defining image of Minoan civilisation." },
+  { id:"vapheio_cups",  layer:5, name:"Vapheio Gold Cups",             era:"~1500 BCE",     rarity:"legendary", val:12000,icon:"🏆", desc:"A pair of gold cups with repoussé scenes of wild bull capture, found in a Mycenaean tholos tomb near Sparta. Among the finest goldwork of the ancient Aegean." },
+
   // Layer 6 — Prehistoric
-  { id:"handaxe",     layer:6, name:"Acheulean Hand Axe",       era:"~400,000 BCE",  rarity:"epic",      val:5000, icon:"🪨", desc:"A teardrop biface of grey flint knapped by Homo heidelbergensis with extraordinary symmetry." },
-  { id:"bear_tooth",  layer:6, name:"Cave Bear Tooth Pendant",  era:"~35,000 BCE",   rarity:"legendary", val:10000,icon:"🦷", desc:"A perforated cave bear canine — one of the oldest known personal ornaments ever discovered in Europe." },
-  { id:"venus",       layer:6, name:"Gravettian Venus Figurine",era:"~28,000 BCE",   rarity:"mythic",    val:24000,icon:"🗿", desc:"A carved ivory figure of exaggerated female form. A Gravettian ritual object of immense spiritual significance to its creator." },
-  { id:"cave_art",    layer:6, name:"Cave Art Ochre Stone",     era:"~40,000 BCE",   rarity:"mythic",    val:30000,icon:"🎨", desc:"A flat limestone slab bearing charcoal and red ochre markings — abstract symbols left by humanity's earliest known artists." },
+  { id:"olduvai_axe",   layer:6, name:"Olduvai Hand Axe",              era:"~1.2 MYA",      rarity:"epic",      val:5000, icon:"🪨", desc:"A symmetrical obsidian biface from Olduvai Gorge, Tanzania. Shaped by Homo erectus over a million years ago with astonishing precision and intent." },
+  { id:"lion_man",      layer:6, name:"Lion-Man of Hohlenstein-Stadel",era:"~40,000 BCE",   rarity:"legendary", val:10000,icon:"🦷", desc:"A mammoth ivory figurine of a human body with a cave lion's head. At 31 cm tall, it is the oldest known figurative sculpture — and evidence of abstract thought." },
+  { id:"venus_will",    layer:6, name:"Venus of Willendorf",           era:"~25,000 BCE",   rarity:"mythic",    val:24000,icon:"🗿", desc:"An 11-centimetre limestone figurine of a woman with exaggerated features, found in Austria in 1908. The most famous prehistoric sculpture in the world." },
+  { id:"lascaux_bulls", layer:6, name:"Lascaux Hall of Bulls",         era:"~17,000 BCE",   rarity:"mythic",    val:30000,icon:"🎨", desc:"A painted cave panel of charging aurochs, horses, and deer in the Lascaux cave, France. Picasso reportedly visited and declared: 'We have invented nothing.'" },
 ];
 
 const EQUIPMENT = [
@@ -1214,13 +1221,25 @@ function digCell(ci, event) {
       playFind(cell.art.rarity);
       setTimeout(() => openModal(cell.art, true), 120);
     }
+    // Auto-bypass mine if it's the only tile left
+    const undug = S.grid.filter(c => !c.dug);
+    if (undug.length === 1 && undug[0].mine) {
+      undug[0].dug = true;
+      toast("Mine bypassed — you cleared every other tile!");
+    }
+
     const allDug = S.grid.every(c=>c.dug);
     if (allDug) {
-      const mineSurvived = !S.grid.find(c=>c.mine && c.dug && c.mineHit);
-      if (mineSurvived) playLayerClear();
+      const mineSurvived = !S.grid.find(c=>c.mine && c.mineHit);
+      if (mineSurvived) {
+        playLayerClear();
+        S.coins += 5000;
+        updateCoins();
+        setTimeout(() => { playCoin(); toast("Perfect excavation! +5,000 coins bonus!"); }, 400);
+      }
       if (S.layer === STRATA.length - 1) {
         S.done = true;
-        toast("✦ All strata fully excavated! Remarkable work.");
+        toast("All strata fully excavated! Remarkable work.");
       } else {
         toast("Layer cleared — you may descend deeper.");
       }
@@ -1234,6 +1253,16 @@ function digCell(ci, event) {
 // ============================================================
 //  DESCEND
 // ============================================================
+
+function restartExcavation() {
+  S.layer = 0;
+  S.done = false;
+  generateLayer(0);
+  renderGrid();
+  renderStrat();
+  toast("New expedition begun — the earth awaits.");
+  save();
+}
 
 function descendLayer() {
   if (S.layer < STRATA.length - 1) {
